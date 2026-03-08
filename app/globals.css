@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 6px; }
+::-webkit-scrollbar-track    { background: #F5E6D3; }
+::-webkit-scrollbar-thumb    { background: #C9A227; border-radius: 4px; }
+
+/* ── Selection ───────────────────────────────────────────────── */
+::selection { background: rgba(201,162,39,0.25); color: #2A1A16; }
+
+/* ── Smooth scroll ───────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* ── Grain overlay ───────────────────────────────────────────── */
+.grain::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.025;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* ── Gold divider ─────────────────────────────────────────────── */
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A227, transparent);
+}
+
+/* ── Section label ────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-poppins);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #C9A227;
+}
+
+/* ── Card lift ───────────────────────────────────────────────── */
+.card-lift {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(42,26,22,0.18);
+}
+
+/* ── Image zoom ──────────────────────────────────────────────── */
+.img-zoom img {
+  transition: transform 0.5s ease;
+}
+.img-zoom:hover img { transform: scale(1.07); }
+
+/* ── Veg / Non-veg dot ───────────────────────────────────────── */
+.veg-dot   { border: 1.5px solid #1a7a1a; }
+.nonveg-dot { border: 1.5px solid #b22222; }
